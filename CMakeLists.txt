@@ -161,6 +161,14 @@ if (RAGEKIT_BUILD_TESTS)
     add_executable(rk_unknowns tests/unknowns.cpp)   # statistics of unnamed fields over the game install (evidence for docs)
     target_link_libraries(rk_unknowns PRIVATE ragekit)
     target_include_directories(rk_unknowns PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+
+    # Run the checks that can use synthetic data in a fresh checkout.
+    foreach(test IN ITEMS rsc rpf audio shaderdb texenc occluder robust gltf gfx describe materials)
+        add_test(NAME rk_${test}_test COMMAND rk_${test}_test)
+        set_tests_properties(rk_${test}_test PROPERTIES
+            ENVIRONMENT "RAGEKIT_GAME=;RAGEKIT_GAME_ENHANCED=")
+    endforeach()
+    add_test(NAME rk_xml_test COMMAND rk_xml_test selftest)
 endif()
 
 if (RAGEKIT_BUILD_EXAMPLES)
