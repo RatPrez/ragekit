@@ -1,5 +1,6 @@
 #include "ragekit/fxc.h"
 #include <cctype>
+#include <cstdlib>
 #include <cstring>
 #include "ragekit/error.h"
 #include "ragekit/hash.h"
