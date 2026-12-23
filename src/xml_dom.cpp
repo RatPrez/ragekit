@@ -2,6 +2,7 @@
 #include "ragekit/xml_dom.h"
 #include <cctype>
 #include <cstdint>
+#include <cstdlib>
 #include <cstring>
 #include "ragekit/error.h"
 
